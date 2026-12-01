@@ -1,0 +1,29 @@
+RUN TRACKER - WEB VERSION (for an iPhone)
+
+PUT IT ONLINE (once, about 10 minutes, free)
+1. Sign in at github.com (or create a free account).
+2. Click + (top right) > New repository. Name it run-tracker, set it to Public, click Create repository.
+3. On the new repo page, click "uploading an existing file". Drag in ALL the files from this
+   folder except this text file: index.html, sw.js, manifest.webmanifest, icon-192.png,
+   icon-512.png, apple-touch-icon.png. Click Commit changes.
+4. Go to Settings > Pages. Under "Build and deployment", Source = Deploy from a branch,
+   Branch = main, folder = / (root). Click Save.
+5. Wait a minute or two. The page shows the address, like:
+   https://YOUR-GITHUB-NAME.github.io/run-tracker/
+
+INSTALL ON THE IPHONE
+1. Open that address in Safari (it must be Safari).
+2. Tap the Share button > Add to Home Screen > Add.
+3. Open it from the home screen icon from now on, not from Safari.
+   (The home screen app keeps its own data, separate from Safari.)
+
+UPDATING LATER
+Upload the changed files to the same repo (they replace the old ones). In sw.js, change the
+version name on the first line (e.g. run-tracker-web-1.0 to run-tracker-web-1.1) so the phone
+picks up the new copy. His runs are not touched by updates.
+
+GOOD TO KNOW
+- His runs live only on his phone. Use "Save a backup file" on the Stats tab now and then,
+  and save it to Files or iCloud Drive.
+- Deleting the home screen icon deletes his data. Back up first if he ever does.
+- The repo is public, but it only contains the blank app. His runs never leave his phone.

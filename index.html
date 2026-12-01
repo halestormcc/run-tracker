@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#161a19"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Run Tracker"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Run Tracker</title><script>try{var t=localStorage.getItem('rt-theme');if(t)document.documentElement.dataset.th=t}catch(e){}</script>
+<style>
+:root{--bg:#161a19;--card:#1e2523;--ink:#e6ece9;--mut:#8f9d97;--acc:#86c5a0;--warn:#f0b04a;--line:#2c3834;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Barlow,system-ui,sans-serif;padding-bottom:76px}
+*{box-sizing:border-box}
+header{padding:16px 16px 8px}
+.big{color:var(--acc);font:700 44px/1 "Barlow Condensed",Barlow,sans-serif}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar.w i{background:var(--warn)}
+main{padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+input,select,textarea{font-size:16px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+button{background:var(--acc);color:var(--bg);border:0;font-weight:600;cursor:pointer}
+button.g{background:none;color:var(--mut);border:1px solid var(--line);width:auto;padding:6px 10px;font-weight:400}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;color:var(--mut);border:0;border-radius:0;padding:14px 4px;font-weight:600}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px var(--acc)}
+.run{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.run:last-child{border:0}
+.n{font:700 22px/1 "Barlow Condensed",sans-serif}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
+.cal div{min-height:42px;border-radius:6px;background:var(--bg);padding:3px}
+.cal .h{background:none;min-height:0;color:var(--mut)}
+.cal b{display:block;color:var(--acc);font-size:13px}
+.ph{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+.ph img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.ph div{flex:none;font-size:11px;color:var(--mut);text-align:center}
+.warn{color:var(--warn);font-weight:600}
+#t{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none}
+[hidden]{display:none!important}
+#wn{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:20px 14px 28px}
+#wn ul{margin:8px 0 0;padding-left:20px}#wn li{margin:5px 0}
+#wn a,.mut a{color:var(--acc)}
+.ph img{cursor:pointer}
+.dl{border-bottom:1px solid var(--line)}.dl:last-child{border:0}
+.dh{display:flex;align-items:center;gap:10px;background:none;color:var(--ink);border:0;border-radius:0;padding:13px 2px;font-weight:400;text-align:left}
+.dh>span:first-child{flex:1;min-width:0}
+.dk{font-weight:600}
+.dh i{font-style:normal;color:var(--mut);font-size:24px;line-height:1;width:16px;text-align:center;transition:transform .15s}
+.dl.op .dh i{transform:rotate(90deg);color:var(--acc)}
+.dd{padding:0 2px 12px}.dd+.dd{border-top:1px dashed var(--line);padding-top:10px}
+.bkr{margin-top:10px;background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:10px 12px}
+.bkr .row{margin-top:8px}
+.rcbig{font:700 30px/1.1 "Barlow Condensed",Barlow,sans-serif;color:var(--acc)}
+#lb{position:fixed;inset:0;z-index:25;background:#000;display:flex;flex-direction:column}
+#lb .lt{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff}
+#lb .lt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb button.g{color:#fff;border-color:#555}
+#lbs{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lbs::-webkit-scrollbar{display:none}
+#lbs figure{flex:0 0 100%;height:100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 8px}
+#lbs img{max-width:100%;max-height:calc(100% - 44px);object-fit:contain;border-radius:8px}
+#lbs figcaption{color:#ccc;margin-top:10px;font-size:15px}
+#lb .lf{display:flex;gap:10px;padding:12px 14px 18px}
+html[data-th=orange]{--acc:#f2994a;--warn:#ef6464}
+html[data-th=yellow]{--acc:#e8c547;--warn:#ef6464}
+html[data-th=blue]{--acc:#6fa8dc;--warn:#f0b04a}
+.sws{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sw{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400;display:flex;align-items:center;gap:8px;padding:10px}
+.sw i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+.sw.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+.gr{display:flex;align-items:flex-end;gap:10px}.gr>div:first-child{flex:1}.gr .mut{padding-bottom:12px;white-space:nowrap}
+</style></head><body>
+<header><div class="big" id="yr">–</div><div class="mut" id="yl">Loading your log…</div><div class="bar" id="yb"><i style="width:0"></i></div><div id="fl" class="warn" hidden style="margin-top:8px"></div><div id="bk" class="bkr" hidden><span id="bkt"></span><div class="row"><button data-a="backup">Back up now</button><button class="g" data-a="bklater" style="width:100%">Later</button></div></div></header>
+<main>
+<section id="v-log"><div class="card">
+<div class="row"><div><label for="date">Date</label><input id="date" type="date"></div><div><label for="type">Activity</label><select id="type"><option>run</option><option>walk</option><option>bike</option><option>workout</option><option>pickleball</option><option>other</option></select></div></div>
+<div class="row"><div><label for="km">Distance (km)</label><input id="km" type="number" inputmode="decimal" step="0.01" min="0"></div><div><label for="time">Time (mm.ss or h.mm.ss)</label><input id="time" inputmode="decimal" placeholder="52.30"></div></div>
+<div class="mut" id="pv"></div>
+<div class="row"><div><label for="where">Where</label><select id="where"><option value="out">Outdoor</option><option value="in">Indoor</option></select></div><div><label for="kind">Type of run</label><select id="kind"><option>regular</option><option>easy</option><option>interval</option><option>pace</option></select></div></div>
+<label for="shoe">Shoe</label><select id="shoe"></select>
+<label for="note">Notes</label><textarea id="note" rows="2"></textarea>
+<p><button data-a="save">Save</button></p><p><button class="g" id="cx" data-a="cancel" hidden>Cancel edit</button></p></div></section>
+<section id="v-runs" hidden><div class="card"><div class="row" style="align-items:center"><button class="g" data-a="calp">Prev</button><b id="cm" style="text-align:center"></b><button class="g" data-a="caln">Next</button></div><div class="cal" id="cal" style="margin-top:8px"></div></div><div class="card" id="list"></div></section>
+<section id="v-shoes" hidden><div id="sl"></div><div class="card"><b>Add a shoe</b><label for="sn">Name</label><input id="sn"><label for="sk">Distance already on it (km)</label><input id="sk" type="number" inputmode="decimal" value="0"><p><button data-a="addshoe">Add shoe</button></p></div></section>
+<section id="v-stats" hidden><div class="card" id="race"><div id="rco"></div><div class="row"><div><label for="rn">Race</label><input id="rn"></div><div><label for="rd">Race day</label><input id="rd" type="date"></div></div></div><div class="card"><b>Last 12 weeks (mi)</b><svg id="wk" viewBox="0 0 300 120" width="100%" role="img" aria-label="Weekly miles"></svg></div><div class="card" id="yt"></div><div class="card" id="mo"></div><div class="card" id="rc"></div><div class="card"><b>This week</b><div id="jt" class="mut"></div><label for="jthr">Warn when a week is above the 4-week average by (%)</label><input id="jthr" type="number" inputmode="numeric"></div><div class="card"><b>Mileage goals</b><div id="gl"></div><div class="mut" style="margin-top:6px">Counts runs dated in that year. Leave blank for no goal.</div></div><div class="card"><b>App color</b><div class="sws" id="thm"></div></div><div class="card"><button class="g" data-a="erase" style="width:100%">Erase all runs (shoes and photos stay)</button></div><div class="card"><button data-a="backup">Save a backup file</button><div class="mut" id="bkl" style="margin-top:6px"></div><label for="mrg">Add history from a file</label><input id="mrg" type="file" accept=".json,application/json" data-mrg="1"><label for="imp">Restore everything from a backup file (replaces all data)</label><input id="imp" type="file" accept=".json,application/json" data-imp="1"></div><p class="mut" style="text-align:center;margin:4px 0 12px">Run Tracker · <span id="thn"></span> · v1.0 · <a href="#" data-a="wn">What's new</a></p></section>
+</main>
+<nav><button class="on" data-a="tab" data-v="log">Log</button><button data-a="tab" data-v="runs">Runs</button><button data-a="tab" data-v="shoes">Shoes</button><button data-a="tab" data-v="stats">Stats</button></nav>
+<div id="lb" hidden role="dialog" aria-label="Sole photos"><div class="lt"><b id="lbn"></b><span id="lbc" style="color:#ccc"></span><button class="g" data-a="lbx">Close</button></div><div id="lbs"></div><div class="lf"><button class="g" data-a="lbp" style="flex:1">Older</button><button class="g" data-a="lbf" style="flex:1">Newer</button></div></div><div id="wn" hidden role="dialog" aria-label="What's new"></div><div id="t" role="status"></div>
+<script type="application/json" id="seed">{"cfg":{"k":"cfg","goals":{}}}</script>
+<script>
+(function(){
+const RT=window.claude;
+const ST='docs';let idb,cache=new Map(),subs=[];
+const wait=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const os=m=>idb.transaction(ST,m).objectStore(ST);
+const put=async(id,o)=>{await wait(os('readwrite').put(o,id));cache.set(id,o)};
+const emit=()=>subs.forEach(f=>f({docs:[...cache].map(([id,v])=>({id,data:()=>v}))}));
+async function init(){
+ idb=await new Promise((a,b)=>{const q=indexedDB.open('runlog',1);q.onupgradeneeded=()=>q.result.createObjectStore(ST);q.onsuccess=()=>a(q.result);q.onerror=()=>b(q.error)});
+ await new Promise(a=>{const c=os('readonly').openCursor();c.onsuccess=()=>{const k=c.result;if(k){cache.set(k.key,k.value);k.continue()}else a()}});
+ if(!cache.has('_meta')){const s=JSON.parse(document.getElementById('seed').textContent);for(const id of Object.keys(s))await put(id,s[id]);await put('_meta',{seeded:1})}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+const col={doc:id=>({
+ set:async o=>{await put(id,o);emit()},
+ update:async p=>{await put(id,Object.assign({},cache.get(id)||{},p));emit()},
+ delete:async()=>{await wait(os('readwrite').delete(id));cache.delete(id);emit()}}),
+ onSnapshot:f=>{subs.push(f);emit()}};
+window.__docs=()=>{const o={};cache.forEach((v,k)=>{if(k!=='_meta')o[k]=v});return o};
+window.__merge=async o=>{let n=0;for(const id of Object.keys(o)){if(!cache.has(id)){await put(id,o[id]);n++}}emit();return n};
+window.__eraseRuns=async()=>{for(const [id,v] of [...cache]){if(v&&(v.k==='run'||v.k==='hist')){await wait(os('readwrite').delete(id));cache.delete(id)}}emit()};
+window.__restore=async o=>{await wait(os('readwrite').clear());cache=new Map();for(const id of Object.keys(o))await put(id,o[id]);await put('_meta',{seeded:1});emit()};
+const assets={upload:async f=>{const b=await createImageBitmap(f),k=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return{id:'p'+Date.now().toString(36),url:c.toDataURL('image/jpeg',0.82)}}};
+const dl={save:async({filename,data})=>{if(window.AndroidBridge){AndroidBridge.saveFile(filename,data);return}const f=new File([data],filename,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:filename});window.rtBackupDone&&rtBackupDone();return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;document.body.appendChild(a);a.click();a.remove();window.rtBackupDone&&rtBackupDone()}};
+window.rl={use:async n=>{if(n==='downloads'&&RT&&RT.use){try{const x=await RT.use('downloads');if(x)return x}catch(e){}}if(!idb)await init();return({user:{id:async()=>'local'},db:{collection:()=>col},assets:assets,downloads:dl})[n]}};
+})();
+const $=s=>document.querySelector(s),MI=1.609344;let GOALS={},JTHR=30,THEME='sage';
+const APPV='1.0';
+const CHANGES=[
+{v:'1.0',d:'Dec 2026',items:["Welcome to Run Tracker! Log your first run on the Log tab","Add your shoes on the Shoes tab to track their mileage","Set a mileage goal and a race day on the Stats tab","Your runs live only on this phone, so save a backup file now and then (Stats tab)"]}];
+const FEATURES=["Race countdown with your recent long run and weekly average","Backup reminders","Log runs, walks, bike rides, workouts, pickleball and more","Distance, time and pace, indoor or outdoor, type of run, shoe and notes","Runs tab: monthly calendar and full list, with edit and delete","Shoes: mileage on each shoe, a wear warning, sole photos every 100 km, retire old pairs","Stats: last 12 weeks, totals by year and month, and records (longest run, fastest pace, biggest week)","A warning when a week jumps well above your 4-week average","Yearly mileage goals with your pace and miles per week needed","Backups: save a file, add history from a file, or restore everything","Four app colors"];
+function wnHTML(all){const L=all?CHANGES:CHANGES.slice(0,1);return '<div class="big" style="font-size:34px;margin:4px 0 14px">What\'s new</div>'+L.map(c=>'<div class="card"><b>Version '+c.v+'</b> <span class="mut">'+c.d+'</span><ul>'+c.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')+(all?'<div class="card"><b>Everything in Run Tracker</b><ul>'+FEATURES.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>':'<p><button class="g" data-a="wnall" style="width:100%">See all updates and features</button></p>')+'<p><button data-a="wnx">Got it</button></p>'}
+let RACE={name:'',date:''};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+function lastBk(){try{return +localStorage.getItem('rt-lastbk')||0}catch(e){return 0}}
+window.rtBackupDone=()=>{try{localStorage.setItem('rt-lastbk',String(Date.now()))}catch(e){}toast('Backup saved');render()};
+function bkR(){const L=lastBk(),d=L?Math.floor((Date.now()-L)/864e5):null;let sn=0;try{sn=+localStorage.getItem('rt-bksnooze')||0}catch(e){}
+ const due=runs.length>0&&(d===null||d>=7)&&Date.now()>sn;$('#bk').hidden=!due;
+ $('#bkt').textContent=d===null?'You haven\'t saved a backup yet. Your runs only live on this phone.':'Last backup was '+d+' days ago. Save a fresh one in case your phone is lost or broken.';
+ $('#bkl').textContent=d===null?'No backup saved yet':'Last backup: '+(d===0?'today':d===1?'yesterday':d+' days ago')}
+function raceR(){const t=iso(new Date()),ok=/^\d{4}-\d{2}-\d{2}$/.test(RACE.date||''),n=ok?daysBetween(t,RACE.date):null,nm=RACE.name||'Race';
+ if(document.activeElement!==$('#rn'))$('#rn').value=RACE.name||'';if(document.activeElement!==$('#rd'))$('#rd').value=RACE.date||'';
+ if(!ok){$('#rco').innerHTML='<b>Race countdown</b><div class="mut">Add a race day below to start the countdown.</div>';return}
+ const R=runs.filter(r=>r.type==='run'&&+r.km>0),lo=iso(new Date(Date.now()-28*864e5)),lr=R.filter(r=>r.date>=lo).sort((a,b)=>b.km-a.km)[0],j=jump(),dt=new Date(RACE.date+'T00:00').toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ $('#rco').innerHTML='<b>'+esc(nm)+'</b> <span class="mut">'+esc(dt)+'</span>'+(n>0?'<div class="rcbig">'+n+' days</div><div class="mut">'+Math.floor(n/7)+' weeks, '+(n%7)+' days to go</div>':n===0?'<div class="rcbig">Race day!</div>':'<div class="mut">This race is done. Set your next one below.</div>')
+ +(n>=0?'<div class="run"><span>Longest run, last 4 weeks</span><span>'+(lr?(+lr.km).toFixed(1)+' km · '+(lr.km/MI).toFixed(1)+' mi':'none yet')+'</span></div><div class="run"><span>Weekly average, last 4 weeks</span><span>'+j.avg.toFixed(1)+' mi</span></div>':'')}
+function openLB(id,i){const s=shoes.find(x=>x.id===id),P=(s&&s.photos)||[];if(!P.length)return;$('#lbn').textContent=s.name;$('#lbs').innerHTML=P.map((p,k)=>'<figure><img src="'+esc(p.url)+'" alt="Sole photo '+(k+1)+'"><figcaption>'+esc(p.date)+(p.km!=null?' · '+p.km+' km':'')+'</figcaption></figure>').join('');$('#lb').hidden=false;const sc=$('#lbs');sc.scrollLeft=sc.clientWidth*(+i||0);lbc()}
+function lbc(){const sc=$('#lbs'),n=sc.children.length,i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));$('#lbc').textContent=n?(i+1)+' of '+n:''}
+function lbGo(d){const sc=$('#lbs');sc.scrollBy({left:d*sc.clientWidth,behavior:'smooth'})}
+window.rtBack=()=>{if(!$('#lb').hidden){$('#lb').hidden=true;return true}if(!$('#wn').hidden){closeWN();return true}return false};
+function showWN(all){const w=$('#wn');w.innerHTML=wnHTML(all);w.hidden=false;w.scrollTop=0}
+function closeWN(){$('#wn').hidden=true;try{localStorage.setItem('rt-seen',APPV)}catch(e){}}
+const goalFor=y=>+GOALS[y]||0;
+const TH={sage:['Sage green','#86c5a0'],orange:['Orange','#f2994a'],yellow:['Yellow','#e8c547'],blue:['Blue','#6fa8dc']};
+function applyTheme(t){if(!TH[t])t='sage';THEME=t;document.documentElement.dataset.th=t;try{localStorage.setItem('rt-theme',t)}catch(e){}}
+try{const t=localStorage.getItem('rt-theme');if(TH[t])THEME=t}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OPEN=new Set();let editId=null,hd={},col,assets,dl,runs=[],shoes=[],cal=new Date(),loaded=false;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function parseT(s){s=(s||'').trim();if(!s)return 0;const p=s.split(/[:.,\s]+/).map(Number);if(p.some(isNaN))return 0;return p.length==3?p[0]*3600+p[1]*60+p[2]:p.length==2?p[0]*60+p[1]:p[0]*60}
+function fmtT(t){t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+const pace=(km,s)=>km>0&&s>0?fmtT(s/km)+'/km':'';
+function toast(m,ms){const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms||2200)}
+function shoeKm(s){return (+s.startKm||0)+runs.filter(r=>r.shoe===s.id).reduce((a,r)=>a+(+r.km||0),0)}
+const sName=id=>(shoes.find(s=>s.id===id)||{}).name||'';
+function render(){
+ const y=new Date().getFullYear(),yr=runs.filter(r=>r.type==='run'&&r.date.slice(0,4)==y),mi=yr.reduce((a,r)=>a+(+r.km||0),0)/MI;
+ $('#yr').textContent=mi.toFixed(1)+' mi';const G=goalFor(y),now=new Date(),end=new Date(y,11,31,23,59),first=yr.map(r=>r.date).sort()[0],start=first&&new Date(first+'T00:00')>new Date(y,0,1)?new Date(first+'T00:00'):new Date(y,0,1),days=Math.floor((now-start)/864e5)+1,left=Math.max(1,(end-now)/6048e5);let ps='';if(days>=14&&mi>0)ps+=' · on pace for '+Math.round(mi+mi/days*Math.max(0,(end-now)/864e5))+' mi';if(G)ps+=mi<G?' · '+((G-mi)/left).toFixed(1)+' mi/week needed':' · goal reached!';$('#yl').textContent=(G?'of '+G+' mi':'no goal set')+' in '+y+ps;$('#yb').hidden=!G;$('#yb i').style.width=(G?Math.min(100,mi/G*100):0)+'%';
+ const sel=$('#shoe'),cur=sel.value,last=[...runs].filter(r=>r.shoe).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ sel.innerHTML='<option value="">No shoe</option>'+shoes.filter(s=>!s.retired).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join('');
+ sel.value=cur||(last&&shoes.find(s=>s.id===last.shoe&&!s.retired)?last.shoe:'');
+ const sorted=[...runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ const byD={};sorted.forEach(r=>{(byD[r.date]=byD[r.date]||[]).push(r)});const ds=Object.keys(byD).sort().reverse().slice(0,200),cy=String(new Date().getFullYear());
+ $('#list').innerHTML=ds.length?ds.map(d=>{const L=byD[d],km=L.reduce((a,r)=>a+(+r.km||0),0),op=OPEN.has(d),dt=new Date(d+'T00:00').toLocaleDateString('en-CA',d.slice(0,4)===cy?{weekday:'short',month:'short',day:'numeric'}:{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ return '<div class="dl'+(op?' op':'')+'"><button class="dh" data-a="dx" data-d="'+esc(d)+'" aria-expanded="'+op+'"><span>'+esc(dt)+(L.length>1?' <span class="mut">· '+L.length+' entries</span>':'')+'</span><span class="dk">'+(km?km.toFixed(2)+' km':esc(L[0].type))+'</span><i aria-hidden="true">›</i></button>'
+ +(op?L.map(r=>'<div class="dd"><div class="mut">'+esc([r.type,r.type==='run'?r.kind:'',r.where==='in'?'indoor':'',sName(r.shoe)].filter(Boolean).join(', '))+'</div><div>'+esc([r.km?(+r.km).toFixed(2)+' km · '+((+r.km)/MI).toFixed(2)+' mi':'',r.sec?fmtT(r.sec):'',pace(r.km,r.sec)].filter(Boolean).join(' · '))+'</div>'+(r.note?'<div>'+esc(r.note)+'</div>':'')+'<div class="row" style="margin-top:8px"><button class="g" data-a="edit" data-id="'+esc(r.id)+'">Edit</button><button class="g" data-a="del" data-id="'+esc(r.id)+'">Delete</button></div></div>').join(''):'')+'</div>'}).join(''):'<span class="mut">'+(loaded?'No runs yet. Log your first one on the Log tab.':'Loading…')+'</span>';
+ calR();shoeR();statR();extraR();raceR();bkR()}
+function calR(){const y=cal.getFullYear(),m=cal.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),by={};
+ runs.forEach(r=>{const b=by[r.date]=by[r.date]||{km:0,n:0};b.km+=+r.km||0;b.n++});
+ $('#cm').textContent=cal.toLocaleDateString('en-CA',{month:'long',year:'numeric'});
+ let h=['M','T','W','T','F','S','S'].map(d=>'<div class="h">'+d+'</div>').join('')+'<div class="h" style="grid-column:span '+off+(off?'':';display:none')+'"></div>';
+ for(let d=1;d<=n;d++){const b=by[y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')];h+='<div>'+d+(b?'<b>'+(b.km?b.km.toFixed(1):'•')+'</b>':'')+'</div>'}
+ $('#cal').innerHTML=h}
+function shoeR(){$('#sl').innerHTML=shoes.length?shoes.map(s=>{const km=shoeKm(s),lim=+s.limit||500,p=Math.min(100,km/lim*100),w=km>=lim*0.8;
+ return '<div class="card"><div class="row" style="align-items:center"><div><b>'+esc(s.name)+'</b>'+(s.retired?' <span class="mut">(retired)</span>':'')+'<div class="n">'+km.toFixed(0)+' km <span class="mut" style="font-size:16px">'+(km/MI).toFixed(0)+' mi</span></div></div></div><div class="bar'+(w?' w':'')+'"><i style="width:'+p+'%"></i></div>'
+ +(km>=100?'<div class="'+(km>=lim?'warn':'')+'">This shoe has '+Math.floor(km/100)*100+'km on it'+(km>=lim?'. Check the soles.':'')+'</div>':'')
+ +(Math.floor(km/100)>Math.floor(Math.max(0,...(s.photos||[]).map(p=>+p.km||0))/100)?'<div style="color:var(--acc);font-weight:600">Time for a new sole photo.</div>':'')+'<div class="ph">'+(s.photos||[]).map((p,i)=>'<div><img src="'+esc(p.url)+'" alt="Sole photo, tap to enlarge" loading="lazy" data-a="ph" data-id="'+esc(s.id)+'" data-i="'+i+'"><br>'+esc(p.date)+(p.km!=null?' · '+p.km+' km':'')+'<br><a href="#" data-a="delph" data-id="'+esc(s.id)+'" data-i="'+i+'">remove</a></div>').join('')+'</div>'
+ +'<label>Add a sole photo</label><input type="file" accept="image/*" data-ph="'+esc(s.id)+'"><p><button class="g" data-a="ret" data-id="'+esc(s.id)+'">'+(s.retired?'Use again':'Retire shoe')+'</button></p></div>'}).join(''):'<div class="card mut">No shoes yet.</div>'}
+function statR(){const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),W=[];
+ for(let i=11;i>=0;i--){const a=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()-7*i),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7);W.push(runs.filter(r=>r.type==='run'&&r.date>=iso(a)&&r.date<iso(b)).reduce((s,r)=>s+(+r.km||0),0)/MI)}
+ const mx=Math.max(10,...W);$('#wk').innerHTML=W.map((v,i)=>{const h=v/mx*85;return '<rect x="'+(i*25+4)+'" y="'+(100-h)+'" width="18" height="'+h+'" rx="3" style="fill:var(--acc)"/><text x="'+(i*25+13)+'" y="'+(96-h)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+(v?v.toFixed(0):'')+'</text>'}).join('');
+ const Y={};runs.filter(r=>r.type==='run').forEach(r=>{const y=r.date.slice(0,4),o=Y[y]=Y[y]||{km:0,n:0,s:0};o.km+=+r.km||0;o.n++;if(r.sec&&r.km){o.s+=+r.sec;o.pk=(o.pk||0)+(+r.km)}});
+ $('#yt').innerHTML='<b>By year</b>'+Object.keys(Y).sort().reverse().map(y=>'<div class="run"><b>'+y+'</b><span>'+(Y[y].km/MI).toFixed(0)+' mi · '+Y[y].km.toFixed(0)+' km · '+Y[y].n+' runs'+(Y[y].pk?' · '+pace(Y[y].pk,Y[y].s):'')+(goalFor(y)?'<br>goal '+goalFor(y)+' mi · '+Math.round(Y[y].km/MI/goalFor(y)*100)+'%':'')+'</span></div>').join('')}
+function extraR(){const y=new Date().getFullYear(),R=runs.filter(r=>r.type==='run'&&(+r.km||0)>0),M=Array(12).fill(0);
+ R.filter(r=>r.date.slice(0,4)==y).forEach(r=>M[+r.date.slice(5,7)-1]+=r.km/MI);
+ $('#mo').innerHTML='<b>'+y+' by month (mi)</b>'+M.map((v,i)=>[v,i]).slice(0,new Date().getMonth()+1).reverse().map(([v,i])=>'<div class="run"><span>'+new Date(y,i,1).toLocaleDateString('en-CA',{month:'long'})+'</span><b>'+v.toFixed(1)+'</b></div>').join('');
+ const lg=[...R].sort((a,b)=>b.km-a.km)[0],fp=R.filter(r=>r.km>=5&&r.sec).sort((a,b)=>a.sec/a.km-b.sec/b.km)[0],wk={};
+ R.forEach(r=>{const d=new Date(r.date+'T00:00'),k=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)));wk[k]=(wk[k]||0)+(+r.km)});
+ const bw=Object.entries(wk).sort((a,b)=>b[1]-a[1])[0];
+ $('#rc').innerHTML='<b>Records</b>'+(lg?'<div class="run"><span>Longest run</span><span>'+(+lg.km).toFixed(2)+' km · '+esc(lg.date)+'</span></div>':'')+(fp?'<div class="run"><span>Fastest pace (5 km+)</span><span>'+pace(fp.km,fp.sec)+' · '+(+fp.km).toFixed(1)+' km · '+esc(fp.date)+'</span></div>':'')+(bw?'<div class="run"><span>Biggest week</span><span>'+(bw[1]/MI).toFixed(1)+' mi · week of '+bw[0]+'</span></div>':'<div class="mut">Records appear once you log runs.</div>');
+ const ae=document.activeElement;if(!(ae&&ae.dataset&&ae.dataset.goal)){const ys=[...new Set([String(y),String(y+1),...Object.keys(GOALS)])].sort();$('#gl').innerHTML=ys.map(g=>{const done=runs.filter(r=>r.type==='run'&&r.date.slice(0,4)===g).reduce((a,r)=>a+(+r.km||0),0)/MI;return '<div class="gr"><div><label for="g'+g+'">'+g+' goal (miles)</label><input id="g'+g+'" type="number" inputmode="numeric" min="0" placeholder="No goal" value="'+(goalFor(g)||'')+'" data-goal="'+g+'"></div><div class="mut">'+done.toFixed(0)+' mi so far</div></div>'}).join('')}$('#thm').innerHTML=Object.keys(TH).map(k=>'<button class="sw'+(k===THEME?' on':'')+'" data-a="theme" data-t="'+k+'" aria-pressed="'+(k===THEME)+'" style="--c:'+TH[k][1]+'"><i></i>'+TH[k][0]+'</button>').join('');$('#thn').textContent=TH[THEME][0];
+ const j=jump();$('#fl').hidden=!j.flag;$('#fl').textContent=j.flag?jmsg(j):'';$('#jt').textContent='This week '+j.c.toFixed(1)+' mi · 4-week average '+j.avg.toFixed(1)+' mi'+(j.avg>=5&&j.pct>0?' (+'+Math.round(j.pct)+'%)':'');
+ if(document.activeElement!==$('#jthr'))$('#jthr').value=JTHR}
+function jump(){const ws=d=>{const x=new Date(d+'T00:00');return iso(new Date(x.getFullYear(),x.getMonth(),x.getDate()-((x.getDay()+6)%7)))},t=new Date(),cur=ws(iso(t)),S={};
+ runs.filter(r=>r.type==='run'&&r.km).forEach(r=>{const k=ws(r.date);S[k]=(S[k]||0)+(+r.km)/MI});
+ const avg=[1,2,3,4].reduce((a,i)=>a+(S[iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)-7*i))]||0),0)/4,c=S[cur]||0;
+ return{c,avg,pct:avg?(c/avg-1)*100:0,flag:avg>=5&&c>avg*(1+JTHR/100)}}
+const jmsg=j=>'This week is '+j.c.toFixed(1)+' mi, '+Math.round(j.pct)+'% above your 4-week average ('+j.avg.toFixed(1)+' mi)';
+function two(a){if(a.dataset.arm){delete a.dataset.arm;a.textContent=a.dataset.t;return true}a.dataset.t=a.textContent;a.dataset.arm='1';a.textContent='Tap again to confirm';setTimeout(()=>{if(a.dataset.arm){delete a.dataset.arm;a.textContent=a.dataset.t}},4000);return false}
+function pv(){$('#pv').textContent=pace(parseFloat($('#km').value),parseT($('#time').value))}
+async function upd(id,p){try{await col.doc(id).update(p)}catch(e){toast('Could not save: '+(e.message||e.code))}}
+document.addEventListener('input',e=>{if(e.target.id==='km'||e.target.id==='time')pv()});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.imp&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(!j.docs)throw 0;await window.__restore(j.docs);toast('Backup restored')}catch(x){toast('That file is not a valid backup')}t.value=''}
+ if((t.id==='rn'||t.id==='rd')&&col){RACE={name:$('#rn').value.trim(),date:$('#rd').value};await upd('cfg',{k:'cfg',race:RACE});render()}
+ if(t.dataset.goal&&col){const g=Object.assign({},GOALS),v=+t.value;if(v>0)g[t.dataset.goal]=v;else delete g[t.dataset.goal];GOALS=g;t.blur();await upd('cfg',{k:'cfg',goals:g});render()}
+ if(t.id==='jthr'&&+t.value>0&&col){JTHR=+t.value;await upd('cfg',{k:'cfg',jump:JTHR});render()}
+ if(t.dataset.sk)upd(t.dataset.sk,{startKm:+t.value||0});
+ if(t.dataset.mrg&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(!j.docs)throw 0;const n=await window.__merge(j.docs);toast(n+' entries added')}catch(x){toast('That file is not valid')}t.value=''}
+ if(t.dataset.lim)upd(t.dataset.lim,{limit:+t.value||500});
+ if(t.dataset.ph&&t.files[0]){if(!assets)return toast('Photo upload is not available here');toast('Uploading…');try{const r=await assets.upload(t.files[0]),s=shoes.find(x=>x.id===t.dataset.ph);await upd(s.id,{photos:[...(s.photos||[]),{id:r.id,url:r.url,date:iso(new Date()),km:Math.round(shoeKm(s))}]});toast('Photo added')}catch(x){toast('Upload failed')}}});
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(!a)return;const A=a.dataset.a;
+ if(A==='delph'||A==='tab'||A==='wn')e.preventDefault();
+ if(A==='wn'){showWN(true);return}
+ if(A==='wnall'){showWN(true);return}
+ if(A==='wnx'){closeWN();return}
+ if(A==='bklater'){try{localStorage.setItem('rt-bksnooze',String(Date.now()+864e5))}catch(e){}bkR();return}
+ if(A==='dx'){const d=a.dataset.d;OPEN.has(d)?OPEN.delete(d):OPEN.add(d);render();return}
+ if(A==='ph'){openLB(a.dataset.id,a.dataset.i);return}
+ if(A==='lbx'){$('#lb').hidden=true;return}
+ if(A==='lbp'){lbGo(-1);return}
+ if(A==='lbf'){lbGo(1);return}
+ if(A==='tab'){['log','runs','shoes','stats'].forEach(v=>$('#v-'+v).hidden=v!==a.dataset.v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===a));scrollTo(0,0);return}
+ if(A==='theme'){applyTheme(a.dataset.t);render();if(col)upd('cfg',{k:'cfg',theme:THEME});return}
+ if(A==='calp'||A==='caln'){cal=new Date(cal.getFullYear(),cal.getMonth()+(A==='caln'?1:-1),1);calR();return}
+ if(A==='erase'){if(two(a)){await window.__eraseRuns();toast('All runs erased')}return}
+ if(A==='cancel'){editId=null;$('[data-a=save]').textContent='Save';$('#cx').hidden=true;$('#km').value=$('#time').value=$('#note').value='';pv();return}
+ if(!col)return toast('Not connected yet');
+ if(A==='edit'){const r=runs.find(x=>x.id===a.dataset.id);if(!r||String(r.id).includes('~'))return toast('This entry cannot be edited');editId=r.id;$('#date').value=r.date;$('#type').value=r.type;$('#km').value=r.km||'';$('#time').value=r.sec?fmtT(r.sec):'';$('#shoe').value=r.shoe||'';$('#where').value=r.where||'out';$('#kind').value=r.kind||'regular';$('#note').value=r.note||'';pv();$('#cx').hidden=false;$('[data-a=save]').textContent='Update run';document.querySelector('nav button').click();return}
+ if(A==='save'){const km=parseFloat($('#km').value)||0,t=$('#type').value;if(!$('#date').value)return toast('Pick a date');if(t==='run'&&!km)return toast('Enter a distance');
+  const id=editId||'r_'+Date.now().toString(36);const wasEdit=!!editId,sh=shoes.find(s=>s.id===$('#shoe').value),b0=sh?shoeKm(sh):0,j0=jump().flag;try{await col.doc(id).set({k:'run',date:$('#date').value,type:t,km,sec:parseT($('#time').value),shoe:$('#shoe').value,where:$('#where').value,kind:$('#kind').value,note:$('#note').value.trim()});$('#km').value=$('#time').value=$('#note').value='';pv();editId=null;$('[data-a=save]').textContent='Save';$('#cx').hidden=true;const n=Math.floor((b0+km)/100)*100;const j=jump(),m=[];if(n>Math.floor(b0/100)*100&&!wasEdit)m.push('This shoe has '+n+'km on it');if(j.flag&&!j0)m.push(jmsg(j));m.length?toast(m.join(' · '),7000):toast('Saved')}catch(x){toast('Could not save')}return}
+ if(A==='del'&&two(a)){const id=a.dataset.id,p=id.split('~');if(p.length>1){const h=hd[p[0]];if(h)upd(p[0],{r:h.r.filter((_,i)=>i!=p[1])})}else col.doc(id).delete()}
+ if(A==='addshoe'){const n=$('#sn').value.trim();if(!n)return toast('Name the shoe');await col.doc('s_'+Date.now().toString(36)).set({k:'shoe',name:n,startKm:parseFloat($('#sk').value)||0,limit:500,retired:false,photos:[]});$('#sn').value='';$('#sk').value=0}
+ if(A==='ret'){const s=shoes.find(x=>x.id===a.dataset.id);upd(s.id,{retired:!s.retired})}
+ if(A==='delph'){const s=shoes.find(x=>x.id===a.dataset.id);upd(s.id,{photos:s.photos.filter((_,i)=>i!=a.dataset.i)})}
+ if(A==='backup'){try{await dl.save({filename:'run-log-backup-'+iso(new Date())+'.json',data:JSON.stringify({docs:window.__docs()})})}catch(x){toast('Backup failed')}}});
+$('#lbs').addEventListener('scroll',lbc,{passive:true});
+$('#date').value=iso(new Date());pv();render();
+let TODAY=iso(new Date());
+window.rtDayCheck=()=>{const t=iso(new Date());if(t===TODAY)return;if(!editId&&$('#date').value===TODAY)$('#date').value=t;TODAY=t;cal=new Date();render()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rtDayCheck()});
+setInterval(rtDayCheck,60000);
+try{if(localStorage.getItem('rt-seen')!==APPV)showWN(false)}catch(e){}
+(async()=>{try{const u=await rl.use('user'),db=await rl.use('db');assets=await rl.use('assets');dl=await rl.use('downloads');
+ if(!u||!db){$('#yl').textContent='Sign in to Claude to use your log.';return}
+ const id=await u.id();col=db.collection('data/users/'+id);
+ const timer=setTimeout(()=>{if(!loaded)$('#yl').textContent='Still trying to reach your data…'},10000);
+ col.onSnapshot(s=>{clearTimeout(timer);loaded=true;runs=[];shoes=[];hd={};s.docs.forEach(d=>{const x=Object.assign({},d.data()||{},{id:d.id});if(x.k==='run'){x.date=x.date||'';runs.push(x)}else if(x.k==='shoe')shoes.push(x);else if(x.k==='cfg'){GOALS=x.goals||(x.goal?{[new Date().getFullYear()]:x.goal}:{});if(x.jump)JTHR=x.jump;if(x.theme&&x.theme!==THEME)applyTheme(x.theme);if(x.race)RACE=x.race}else if(x.k==='hist'){hd[d.id]=x;(x.r||[]).forEach((r,i)=>runs.push(Object.assign({},r,{id:d.id+'~'+i})))}});render();try{if(window.AndroidBridge&&AndroidBridge.setLastRun)AndroidBridge.setLastRun(runs.filter(r=>r.type==='run').map(r=>r.date).sort().pop()||'')}catch(e){}},e=>{$('#yl').textContent='Could not load your data ('+(e.code||'error')+')'})}catch(e){$('#yl').textContent='Could not connect to your data.'}})();
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
