@@ -35,12 +35,16 @@ nav button.on{color:var(--acc);box-shadow:inset 0 3px var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
 .cal div{min-height:42px;border-radius:6px;background:var(--bg);padding:3px}
 .cal .h{background:none;min-height:0;color:var(--mut)}
+.cal div[data-a]{cursor:pointer}
+.cal .td{box-shadow:inset 0 0 0 1px var(--acc)}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,30%{background:var(--line)}100%{background:transparent}}
 .cal b{display:block;color:var(--acc);font-size:13px}
 .ph{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
 .ph img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .ph div{flex:none;font-size:11px;color:var(--mut);text-align:center}
 .warn{color:var(--warn);font-weight:600}
-#t{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none}
+#t{cursor:pointer;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none}
 [hidden]{display:none!important}
 #wn{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:20px 14px 28px}
 #wn ul{margin:8px 0 0;padding-left:20px}#wn li{margin:5px 0}
@@ -95,7 +99,7 @@ html[data-th=dune]{--bg:#efe8dc;--card:#faf6ef;--ink:#2b2722;--mut:#7a7064;--lin
 <section id="v-stats" hidden><div class="card" id="race"></div><div class="card"><b>Last 12 weeks (mi)</b><svg id="wk" viewBox="0 0 300 120" width="100%" role="img" aria-label="Weekly miles"></svg></div><div class="card" id="yt"></div><div class="card" id="mo"></div><div class="card" id="rc"></div><div class="card"><b>This week</b><div id="jt" class="mut"></div></div></section>
 </main>
 <nav><button class="on" data-a="tab" data-v="log">Log</button><button data-a="tab" data-v="runs">Runs</button><button data-a="tab" data-v="shoes">Shoes</button><button data-a="tab" data-v="stats">Stats</button></nav>
-<div id="lb" hidden role="dialog" aria-label="Sole photos"><div class="lt"><b id="lbn"></b><span id="lbc" style="color:#ccc"></span><button class="g" data-a="lbx">Close</button></div><div id="lbs"></div><div class="lf"><button class="g" data-a="lbp" style="flex:1">Older</button><button class="g" data-a="lbf" style="flex:1">Newer</button></div></div><div id="set" hidden role="dialog" aria-label="Settings"><div class="row" style="align-items:center;margin:4px 0 14px"><div class="big" style="font-size:34px">Settings</div><button class="g" data-a="setx" style="flex:none">Close</button></div><div class="card"><b>Profile photo</b><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div class="av avbig" id="avbig"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label for="avf" class="lbtn">Change photo</label><button class="g" id="avrm" data-a="avrm" hidden style="width:100%">Remove photo</button></div></div></div><div class="card"><b>Mileage goals</b><div id="gl"></div><div class="mut" style="margin-top:6px">Counts runs dated in that year. Leave blank for no goal.</div></div><div class="card"><b>Theme</b><div class="sws" id="thm"></div></div><div class="card"><b>Weekly jump warning</b><label for="jthr">Warn when a week is above the 4-week average by (%)</label><input id="jthr" type="number" inputmode="numeric"></div><div class="card"><b>Backups</b><p style="margin:8px 0"><button data-a="backup">Save a backup file</button></p><div class="mut" id="bkl" style="margin-top:6px"></div><label for="mrg">Add history from a file</label><input id="mrg" type="file" accept=".json,application/json" data-mrg="1"><label for="imp">Restore everything from a backup file (replaces all data)</label><input id="imp" type="file" accept=".json,application/json" data-imp="1"></div><div class="card"><button class="g" data-a="erase" style="width:100%">Erase all runs (shoes and photos stay)</button></div><p class="mut" style="text-align:center;margin:8px 0 12px">Run Tracker · <span id="thn"></span> · v1.4 · <a href="#" data-a="wn">What's new</a></p></div><div id="wn" hidden role="dialog" aria-label="What's new"></div><div id="t" role="status"></div>
+<div id="lb" hidden role="dialog" aria-label="Sole photos"><div class="lt"><b id="lbn"></b><span id="lbc" style="color:#ccc"></span><button class="g" data-a="lbx">Close</button></div><div id="lbs"></div><div class="lf"><button class="g" data-a="lbp" style="flex:1">Older</button><button class="g" data-a="lbf" style="flex:1">Newer</button></div></div><div id="set" hidden role="dialog" aria-label="Settings"><div class="row" style="align-items:center;margin:4px 0 14px"><div class="big" style="font-size:34px">Settings</div><button class="g" data-a="setx" style="flex:none">Close</button></div><div class="card"><b>Profile photo</b><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div class="av avbig" id="avbig"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label for="avf" class="lbtn">Change photo</label><button class="g" id="avrm" data-a="avrm" hidden style="width:100%">Remove photo</button></div></div></div><div class="card"><b>Mileage goals</b><div id="gl"></div><div class="mut" style="margin-top:6px">Counts runs dated in that year. Leave blank for no goal.</div></div><div class="card"><b>Theme</b><div class="sws" id="thm"></div></div><div class="card"><b>Weekly jump warning</b><label for="jthr">Warn when a week is above the 4-week average by (%)</label><input id="jthr" type="number" inputmode="numeric"></div><div class="card"><b>Backups</b><p style="margin:8px 0"><button data-a="backup">Save a backup file</button></p><div class="mut" id="bkl" style="margin-top:6px"></div><label for="mrg">Add history from a file</label><input id="mrg" type="file" accept=".json,application/json" data-mrg="1"><label for="imp">Restore everything from a backup file (replaces all data)</label><input id="imp" type="file" accept=".json,application/json" data-imp="1"></div><div class="card"><button class="g" data-a="erase" style="width:100%">Erase all runs (shoes and photos stay)</button></div><p class="mut" style="text-align:center;margin:8px 0 12px">Run Tracker · <span id="thn"></span> · v1.5 · <a href="#" data-a="wn">What's new</a></p></div><div id="wn" hidden role="dialog" aria-label="What's new"></div><div id="t" role="status" data-a="tx" title="Tap to close"></div>
 <script type="application/json" id="seed">{"cfg":{"k":"cfg","goals":{}}}</script>
 <script>
 (function(){
@@ -127,8 +131,9 @@ const dl={save:async({filename,data})=>{if(window.AndroidBridge){AndroidBridge.s
 window.rl={use:async n=>{if(n==='downloads'&&RT&&RT.use){try{const x=await RT.use('downloads');if(x)return x}catch(e){}}if(!idb)await init();return({user:{id:async()=>'local'},db:{collection:()=>col},assets:assets,downloads:dl})[n]}};
 })();
 const $=s=>document.querySelector(s),MI=1.609344;let GOALS={},JTHR=30,THEME='trail';
-const APPV='1.4';
+const APPV='1.5';
 const CHANGES=[
+{v:'1.5',d:'Dec 2026',items:["Tap a day on the calendar to jump to it in the list","Today is outlined on the calendar","Messages after logging a run stay up longer. Tap one to close it","Fixed: the Log date now always switches to today when a new day starts, and goes back to today after you save or cancel an edit"]},
 {v:'1.4',d:'Dec 2026',items:["A bigger profile photo at the top","New color themes in Settings: Trail, Moss, Clay, Slate and sand, and Night run, plus light Daylight and Dune"]},
 {v:'1.3',d:'Dec 2026',items:["Tidier log form: Distance and Time now line up side by side","Confetti when you log a run, and a bigger celebration for your longest run, fastest pace, and goal milestones","Races: add an optional goal time to see the pace you need, and how your finish compares","Races show whether your weekly mileage is going up or down","Profile photo and Settings: tap the circle in the top right corner for your photo, goals, app color, and backups"]},
 {v:'1.2',d:'Dec 2026',items:["Races: track as many races as you like on the Stats tab. Tap one to see its countdown and how your long runs compare to the distance","After race day, add your finish time. Finished races keep your times and pace, and flag a new PR"]},
@@ -151,14 +156,14 @@ function bkR(){const L=lastBk(),d=L?Math.floor((Date.now()-L)/864e5):null;let sn
 const gdiff=(s,g)=>s===g?'Right on goal':fmtT(Math.abs(g-s))+(s<g?' faster':' slower')+' than goal';
 const CHEERS=['Nice run!','Miles banked.','Another one in the bank.','Strong work.','Done and dusted.','Logged. Your legs say thanks.','That counts. Keep stacking them.','Way to show up.'];
 function celebPre(){const R=runs.filter(r=>r.type==='run'&&+r.km>0),y=String(new Date().getFullYear()),F=R.filter(r=>+r.km>=5&&+r.sec);return{bn:F.length,n:R.length,long:R.reduce((a,r)=>Math.max(a,+r.km),0),best:F.length?F.reduce((a,r)=>Math.min(a,r.sec/r.km),Infinity):Infinity,ymi:R.filter(r=>r.date.slice(0,4)===y).reduce((a,r)=>a+(+r.km),0)/MI}}
-function celebrate(pre,o,m){if(o.wasEdit||o.t!=='run'){m.length?toast(m.join(' · '),7000):toast('Saved');return}
+function celebrate(pre,o,m){if(o.wasEdit||o.t!=='run'){m.length?toast(m.join(' · '),9000):toast('Saved');return}
  const post=celebPre(),y=new Date().getFullYear(),G=goalFor(y),big=[];
  if(pre.n===0)big.push('First run logged!');
  if(pre.n>=3&&o.km>pre.long)big.push('Longest run ever: '+o.km.toFixed(1)+' km!');
  if(o.km>=5&&o.sec&&pre.bn>=3&&o.sec/o.km<pre.best)big.push('Fastest pace yet: '+pace(o.km,o.sec)+'!');
  if(G){const q=[0.25,0.5,0.75,1].filter(f=>pre.ymi<G*f&&post.ymi>=G*f).pop();if(q)big.push(q===1?'You hit your '+y+' goal!':Math.round(q*100)+'% of your '+y+' goal!')}
  const msg=big.length?big.join(' · '):CHEERS[Math.floor(Math.random()*CHEERS.length)]+' '+post.ymi.toFixed(1)+' mi this year.';
- confetti(big.length>0);toast([msg].concat(m).join(' · '),big.length?6000:3500)}
+ confetti(big.length>0);toast([msg].concat(m).join(' · '),big.length?12000:8000)}
 function confetti(big){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
  const d=window.devicePixelRatio||1,c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth*d,H=c.height=innerHeight*d,dur=big?2600:1700;
  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);
@@ -222,14 +227,14 @@ function render(){
  const sorted=[...runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
  const byD={};sorted.forEach(r=>{(byD[r.date]=byD[r.date]||[]).push(r)});const ds=Object.keys(byD).sort().reverse().slice(0,200),cy=String(new Date().getFullYear());
  $('#list').innerHTML=ds.length?ds.map(d=>{const L=byD[d],km=L.reduce((a,r)=>a+(+r.km||0),0),op=OPEN.has(d),dt=new Date(d+'T00:00').toLocaleDateString('en-CA',d.slice(0,4)===cy?{weekday:'short',month:'short',day:'numeric'}:{weekday:'short',month:'short',day:'numeric',year:'numeric'});
- return '<div class="dl'+(op?' op':'')+'"><button class="dh" data-a="dx" data-d="'+esc(d)+'" aria-expanded="'+op+'"><span>'+esc(dt)+(L.length>1?' <span class="mut">· '+L.length+' entries</span>':'')+'</span><span class="dk">'+(km?km.toFixed(2)+' km':esc(cap(L[0].type)))+'</span><i aria-hidden="true">›</i></button>'
+ return '<div id="dl-'+esc(d)+'" class="dl'+(op?' op':'')+'"><button class="dh" data-a="dx" data-d="'+esc(d)+'" aria-expanded="'+op+'"><span>'+esc(dt)+(L.length>1?' <span class="mut">· '+L.length+' entries</span>':'')+'</span><span class="dk">'+(km?km.toFixed(2)+' km':esc(cap(L[0].type)))+'</span><i aria-hidden="true">›</i></button>'
  +(op?L.map(r=>'<div class="dd"><div class="mut">'+esc([cap(r.type),r.type==='run'?cap(r.kind):'',sName(r.shoe)].filter(Boolean).join(', '))+'</div><div>'+esc([r.km?(+r.km).toFixed(2)+' km · '+((+r.km)/MI).toFixed(2)+' mi':'',r.sec?fmtT(r.sec):'',pace(r.km,r.sec)].filter(Boolean).join(' · '))+'</div>'+(r.note?'<div>'+esc(r.note)+'</div>':'')+'<div class="row" style="margin-top:8px"><button class="g" data-a="edit" data-id="'+esc(r.id)+'">Edit</button><button class="g" data-a="del" data-id="'+esc(r.id)+'">Delete</button></div></div>').join(''):'')+'</div>'}).join(''):'<span class="mut">'+(loaded?'No runs yet. Log your first one on the Log tab.':'Loading…')+'</span>';
  calR();shoeR();statR();extraR();raceR();bkR();avR()}
 function calR(){const y=cal.getFullYear(),m=cal.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),by={};
  runs.forEach(r=>{const b=by[r.date]=by[r.date]||{km:0,n:0};b.km+=+r.km||0;b.n++});
  $('#cm').textContent=cal.toLocaleDateString('en-CA',{month:'long',year:'numeric'});
  let h=['M','T','W','T','F','S','S'].map(d=>'<div class="h">'+d+'</div>').join('')+'<div class="h" style="grid-column:span '+off+(off?'':';display:none')+'"></div>';
- for(let d=1;d<=n;d++){const b=by[y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')];h+='<div>'+d+(b?'<b>'+(b.km?b.km.toFixed(1):'•')+'</b>':'')+'</div>'}
+ for(let d=1;d<=n;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),b=by[ds];h+='<div data-a="cd" data-d="'+ds+'" class="'+(b?'has':'')+(ds===iso(new Date())?' td':'')+'">'+d+(b?'<b>'+(b.km?b.km.toFixed(1):'•')+'</b>':'')+'</div>'}
  $('#cal').innerHTML=h}
 function shoeR(){$('#sl').innerHTML=shoes.length?shoes.map(s=>{const km=shoeKm(s),lim=+s.limit||500,p=Math.min(100,km/lim*100),w=km>=lim*0.8;
  return '<div class="card"><div class="row" style="align-items:center"><div><b>'+esc(s.name)+'</b>'+(s.retired?' <span class="mut">(retired)</span>':'')+'<div class="n">'+km.toFixed(0)+' km <span class="mut" style="font-size:16px">'+(km/MI).toFixed(0)+' mi</span></div></div></div><div class="bar'+(w?' w':'')+'"><i style="width:'+p+'%"></i></div>'
@@ -280,6 +285,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')
  if(A==='wnall'){showWN(true);return}
  if(A==='wnx'){closeWN();return}
  if(A==='bklater'){try{localStorage.setItem('rt-bksnooze',String(Date.now()+864e5))}catch(e){}bkR();return}
+ if(A==='tx'){clearTimeout(toast.h);$('#t').style.display='none';return}
+ if(A==='cd'){const d=a.dataset.d;if(!runs.some(r=>r.date===d))return toast('Nothing logged on '+new Date(d+'T00:00').toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),2600);OPEN.add(d);render();const el=document.getElementById('dl-'+d);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}return}
  if(A==='dx'){const d=a.dataset.d;OPEN.has(d)?OPEN.delete(d):OPEN.add(d);render();return}
  if(A==='ph'){openLB(a.dataset.id,a.dataset.i);return}
  if(A==='lbx'){$('#lb').hidden=true;return}
@@ -289,7 +296,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')
  if(A==='theme'){applyTheme(a.dataset.t);render();if(col)upd('cfg',{k:'cfg',theme:THEME});return}
  if(A==='calp'||A==='caln'){cal=new Date(cal.getFullYear(),cal.getMonth()+(A==='caln'?1:-1),1);calR();return}
  if(A==='erase'){if(two(a)){await window.__eraseRuns();toast('All runs erased')}return}
- if(A==='cancel'){editId=null;$('[data-a=save]').textContent='Save';$('#cx').hidden=true;$('#km').value=$('#time').value=$('#note').value='';pv();return}
+ if(A==='cancel'){editId=null;$('#date').value=iso(new Date());$('[data-a=save]').textContent='Save';$('#cx').hidden=true;$('#km').value=$('#time').value=$('#note').value='';pv();return}
  if(!col)return toast('Not connected yet');
  if(A==='radd'){REDIT='';render();setTimeout(()=>{const x=$('#rfn');x&&x.focus()},0);return}
  if(A==='rcancel'){REDIT=null;render();return}
@@ -303,7 +310,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')
  if(A==='rqskip'){const id=$('#rq').dataset.id;await saveRaces(races().map(r=>r.id===id?Object.assign({},r,{res:{skip:true}}):r));render();return}
  if(A==='edit'){const r=runs.find(x=>x.id===a.dataset.id);if(!r||String(r.id).includes('~'))return toast('This entry cannot be edited');editId=r.id;$('#date').value=r.date;$('#type').value=r.type;$('#km').value=r.km||'';$('#time').value=r.sec?fmtT(r.sec):'';$('#shoe').value=r.shoe||'';$('#kind').value=r.kind||'regular';$('#note').value=r.note||'';kindVis();pv();$('#cx').hidden=false;$('[data-a=save]').textContent='Update run';document.querySelector('nav button').click();return}
  if(A==='save'){const km=parseFloat($('#km').value)||0,t=$('#type').value;if(!$('#date').value)return toast('Pick a date');if(t==='run'&&!km)return toast('Enter a distance');
-  const id=editId||'r_'+Date.now().toString(36);const pre=celebPre(),sec0=parseT($('#time').value),wasEdit=!!editId,sh=shoes.find(s=>s.id===$('#shoe').value),b0=sh?shoeKm(sh):0,j0=jump().flag;try{await col.doc(id).set({k:'run',date:$('#date').value,type:t,km,sec:parseT($('#time').value),shoe:$('#shoe').value,kind:$('#kind').value,note:$('#note').value.trim()});$('#km').value=$('#time').value=$('#note').value='';pv();editId=null;$('[data-a=save]').textContent='Save';$('#cx').hidden=true;const n=Math.floor((b0+km)/100)*100;const j=jump(),m=[];if(n>Math.floor(b0/100)*100&&!wasEdit)m.push('This shoe has '+n+'km on it');if(j.flag&&!j0)m.push(jmsg(j));celebrate(pre,{km,t,wasEdit,sec:sec0},m)}catch(x){toast('Could not save')}return}
+  const id=editId||'r_'+Date.now().toString(36);const pre=celebPre(),sec0=parseT($('#time').value),wasEdit=!!editId,sh=shoes.find(s=>s.id===$('#shoe').value),b0=sh?shoeKm(sh):0,j0=jump().flag;try{await col.doc(id).set({k:'run',date:$('#date').value,type:t,km,sec:parseT($('#time').value),shoe:$('#shoe').value,kind:$('#kind').value,note:$('#note').value.trim()});$('#km').value=$('#time').value=$('#note').value='';$('#date').value=iso(new Date());pv();editId=null;$('[data-a=save]').textContent='Save';$('#cx').hidden=true;const n=Math.floor((b0+km)/100)*100;const j=jump(),m=[];if(n>Math.floor(b0/100)*100&&!wasEdit)m.push('This shoe has '+n+'km on it');if(j.flag&&!j0)m.push(jmsg(j));celebrate(pre,{km,t,wasEdit,sec:sec0},m)}catch(x){toast('Could not save')}return}
  if(A==='del'&&two(a)){const id=a.dataset.id,p=id.split('~');if(p.length>1){const h=hd[p[0]];if(h)upd(p[0],{r:h.r.filter((_,i)=>i!=p[1])})}else col.doc(id).delete()}
  if(A==='addshoe'){const n=$('#sn').value.trim();if(!n)return toast('Name the shoe');await col.doc('s_'+Date.now().toString(36)).set({k:'shoe',name:n,startKm:parseFloat($('#sk').value)||0,limit:500,retired:false,photos:[]});$('#sn').value='';$('#sk').value=0}
  if(A==='ret'){const s=shoes.find(x=>x.id===a.dataset.id);upd(s.id,{retired:!s.retired})}
@@ -312,7 +319,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')
 $('#lbs').addEventListener('scroll',lbc,{passive:true});
 $('#date').value=iso(new Date());kindVis();pv();render();
 let TODAY=iso(new Date());
-window.rtDayCheck=()=>{const t=iso(new Date());if(t===TODAY)return;if(!editId&&$('#date').value===TODAY)$('#date').value=t;TODAY=t;cal=new Date();render()};
+window.rtDayCheck=()=>{const t=iso(new Date());if(t===TODAY)return;if(!editId)$('#date').value=t;TODAY=t;cal=new Date();render()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rtDayCheck()});
 setInterval(rtDayCheck,60000);
 try{if(localStorage.getItem('rt-seen')!==APPV)showWN(false)}catch(e){}
